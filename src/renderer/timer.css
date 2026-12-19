@@ -1,0 +1,40 @@
+/* The timer window: black (#000) with a thin frame (1px #333, 18px corners, 12px inside), the end time in two frames,
+   quick lengths bottom left (the chosen one gets a blue frame, its number stays white), reset top right, and the alarm
+   with a red frame that blinks on and off. Everything changes at once, no fading. */
+:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;color:#fff}
+html,body{margin:0;height:100%;background:transparent;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:default}
+#card{position:relative;box-sizing:border-box;height:100%;display:flex;flex-direction:column;padding:12px;background:#000;border:1px solid #333;border-radius:18px;outline:none}
+#card.flash{border-color:#e5484d;box-shadow:inset 0 0 0 1px #e5484d}
+section{flex:1;display:flex;flex-direction:column;min-height:0}
+section[hidden],#reset[hidden],#quick[hidden],#extend[hidden],footer button[hidden]{display:none}
+#clock{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+#digits{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums;cursor:ns-resize}
+.field{all:unset;box-sizing:border-box;border:1px solid #333;border-radius:10px;padding:2px 14px;font-size:62px;font-weight:200;line-height:1.05;cursor:ns-resize}
+.field.selected{border-color:#0090FF}
+.colon{font-size:44px;font-weight:200;color:#555}
+#line{margin:0;height:15px;font-size:12px;color:#8a8a8a;font-variant-numeric:tabular-nums}
+#line.alert{color:#0090FF}
+footer{display:flex;align-items:center;gap:5px;height:30px}
+#quick,#extend{display:flex;gap:5px}
+.quick{all:unset;box-sizing:border-box;width:30px;height:26px;display:inline-flex;align-items:center;justify-content:center;background:#141414;border:1px solid #2a2a2a;border-radius:7px;color:#ddd;font-size:12px;font-variant-numeric:tabular-nums}
+.quick.wide{width:40px;height:28px;font-size:13px}
+.quick:hover{border-color:#555}
+.quick.selected{border-color:#0090FF;color:#fff}
+footer .primary,footer .plain{all:unset;height:28px;padding:0 14px;border-radius:8px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+footer .plain{background:#1c1c1c;color:#ddd}
+footer .plain:hover{background:#242424}
+footer .primary{background:#0090FF;color:#fff}
+footer .primary:hover{background:#1a9bff}
+#action,#alarm-ok{margin-left:auto}
+#side{margin-right:auto}
+#alarm-stop{margin-left:auto}
+#alarm-head{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;font-size:36px;font-weight:300;font-variant-numeric:tabular-nums}
+#alarm-sub{margin:0 0 14px;text-align:center;color:#8a8a8a;font-size:12px;font-variant-numeric:tabular-nums}
+.bell{width:34px;height:34px;fill:none;stroke:#e5484d;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bell.small{width:15px;height:15px;stroke:#fff;stroke-width:2.2}
+#reset{all:unset;position:absolute;top:8px;right:9px;z-index:1;width:28px;height:28px;display:grid;place-items:center;color:#999}
+#reset svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.05;stroke-linecap:round;stroke-linejoin:round}
+#reset:enabled:hover{color:#fff}
+#reset:enabled:hover svg{transform:scale(1.2)}
+#reset:enabled:active svg{transform:scale(1.4)}
+#reset:disabled{opacity:.5}

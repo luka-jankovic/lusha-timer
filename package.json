@@ -1,0 +1,21 @@
+{
+  "name": "lusha-timer",
+  "version": "1.0.0",
+  "description": "A small countdown timer that lives in your Mac's menu bar.",
+  "license": "MIT",
+  "author": "Luka Janković",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "check": "node scripts/timer-helper-check.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.3.0",
+    "esbuild": "0.28.2",
+    "tsx": "4.20.5",
+    "typescript": "5.9.2"
+  }
+}

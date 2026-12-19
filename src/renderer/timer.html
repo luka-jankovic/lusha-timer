@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>Lusha timer</title>
+  <link rel="stylesheet" href="./timer.css">
+  <script defer src="./timer.js"></script>
+</head>
+<body>
+  <main id="card" tabindex="-1" aria-label="Timer">
+    <section id="setter">
+      <button type="button" id="reset" tabindex="-1" aria-label="Reset" title="Reset" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9a9 9 0 1 1 0 6M3.5 4.5V9H8"/></svg></button>
+      <div id="clock" aria-live="polite">
+        <div id="digits">
+          <button type="button" id="hours" class="field" tabindex="-1" aria-label="Hour">00</button>
+          <span class="colon">:</span>
+          <button type="button" id="minutes" class="field" tabindex="-1" aria-label="Minute">00</button>
+        </div>
+        <p id="line"></p>
+      </div>
+      <footer>
+        <div id="quick">
+          <button type="button" class="quick" data-minutes="10" tabindex="-1">10</button>
+          <button type="button" class="quick" data-minutes="15" tabindex="-1">15</button>
+          <button type="button" class="quick" data-minutes="30" tabindex="-1">30</button>
+          <button type="button" class="quick" data-minutes="45" tabindex="-1">45</button>
+          <button type="button" class="quick" data-minutes="60" tabindex="-1">60</button>
+          <button type="button" class="quick" data-minutes="90" tabindex="-1">90</button>
+        </div>
+        <button type="button" id="side" class="plain" tabindex="-1" hidden>Pause</button>
+        <button type="button" id="action" class="primary" tabindex="-1">Start</button>
+      </footer>
+    </section>
+    <section id="alarm" hidden aria-live="assertive">
+      <div id="alarm-head">
+        <svg class="bell" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+        <span id="alarm-title">Time's up</span>
+      </div>
+      <p id="alarm-sub"></p>
+      <footer>
+        <div id="extend">
+          <button type="button" class="quick wide" data-minutes="5" tabindex="-1">+5</button>
+          <button type="button" class="quick wide" data-minutes="10" tabindex="-1">+10</button>
+          <button type="button" class="quick wide" data-minutes="15" tabindex="-1">+15</button>
+          <button type="button" class="quick wide" data-minutes="30" tabindex="-1">+30</button>
+        </div>
+        <button type="button" id="alarm-stop" class="plain" tabindex="-1">Stop</button>
+        <button type="button" id="alarm-ok" class="primary" tabindex="-1"><svg class="bell small" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>OK</button>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

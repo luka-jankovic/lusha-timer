@@ -25,6 +25,30 @@ The timer icon appears in the menu bar.
 
 Remove stops it from starting at login and deletes its saved timer. Opening the app again brings it back.
 
+## Build from source
+
+You need macOS 13 or later, Xcode's command line tools (`xcode-select --install`) and Node 20 or later.
+
+```sh
+npm install
+npm run build     # build/Lusha Timer.app
+npm test          # unit tests for the countdown and the volume rules
+npm run check     # runs the built app for about ten seconds in a test mode
+npm run package   # build/Lusha-Timer.zip
+```
+
+The test mode uses its own temporary folder and a stand-in for the volume, so it doesn't touch your settings. The timer icon shows in the menu bar while it runs.
+
+## How it's made
+
+- `native/timer-helper.m`: the native side, in Objective-C with AppKit. Menu bar item, shortcut, window, alarm sound, keeping the Mac awake, login item and Remove.
+- `native/timer-audio.c`: reads and sets the output volume with Core Audio.
+- `src/timer-helper/host.ts`: the countdown. It runs inside the app in JavaScriptCore.
+- `src/renderer/`: the timer window, a small HTML page in a web view.
+- `src/main/` and `src/shared/`: the clock, the alarm volume rules and the menu bar icon.
+
+No network access and nothing downloaded at run time. Zipped, the whole app is about 120 KB.
+
 ## Requirements
 
 macOS 13 Ventura or later, on Apple silicon or Intel.
@@ -32,3 +56,7 @@ macOS 13 Ventura or later, on Apple silicon or Intel.
 ## Made by
 
 Luka Janković
+
+## License
+
+MIT. See [LICENSE](LICENSE).
