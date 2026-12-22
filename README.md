@@ -55,7 +55,7 @@ macOS 13 Ventura or later, on Apple silicon or Intel.
 
 ## Made by
 
-Luka Janković
+Luka Jankovic
 
 ## License
 

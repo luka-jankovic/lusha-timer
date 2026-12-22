@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A small countdown timer that lives in your Mac's menu bar.",
   "license": "MIT",
-  "author": "Luka Janković",
+  "author": "Luka Jankovic",
   "private": true,
   "type": "module",
   "scripts": {
